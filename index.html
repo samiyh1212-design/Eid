@@ -20,16 +20,15 @@ button{background:var(--gold);color:#17302e;font-weight:700;cursor:pointer}
 <div class="env"><label for="c">رمزك</label><input id="c" maxlength="6" autocomplete="off" autocapitalize="characters">
 <button id="b">اسحب</button><div id="hi" aria-live="polite"></div><div id="name" aria-live="polite"></div></div></main>
 <script>
-const S="2fa4f8df06ef35f6",D={"6fdfbc924ad6946e": "e0e1be1a23c5a6bf37e944d190cc1a749710f6311d1e41a4f062ebf2d0fe523c", "a517ba32216721ef": "5d6ae5045ef198b432f6063f6c8dba1a2d16a03365ed4f00dd6dea08c0b25fea", "af69098e0b7c2cf7": "559d7b3982cbd8701cc3f2f0e983dfa1f3cc40ac903c20b0c0b09e05abb65586", "31417bcafc3370a8": "a150730d0676e35504afaa6dfdae2619bfbfa9b3b1fa3c53a3ba98994420d090", "adb6ed5c9c2400a5": "1499c8c665394bc25a693ee76b3457f99111ab82c300faf7cd5845090c90ee37", "256270c51bb2fa3f": "eba17be95714db3bf62d32ad4dec277e18cb4c6ded86e115d951492009e07f5b", "030d4b502773140f": "18c78cf9e0dab06d667565e977c64e880193c39c82e16cbc99422ce9c74832a9", "4c9d7ebb1b4535a0": "a8711f2c003f662cab9c84fad4c4cc0b2d9d1e33072a769508511f1aa038ff27", "f86258de4d265805": "064bd77b0cc6be221a0560aed33f967cc71a12acd75c676502a07c605c467148", "808c977c362c32c2": "5b0bb5a46cfa88018a05c316d79cc7d1d58a15b6588493a716768ed1902f5340", "75f27b6c611eed64": "de94ffce3c0d0d5348b57f28bdec77c4b27f993db239b31152c7c361cc5d90b8"};
+const S="3d20835be2a098ba",D={"ae07940e2393d420": "f81332e30385b60eb41d582908883b16a2652a5b81d7f0115244ba1b3dc03643", "a3f2ab38b6024778": "95caeaf8eaa52b465e400b471a8492e6d7404d38078a52a49aab8ccd290b3d22", "fe3a5560c3f187ef": "c597d5f1fedf2e94bcaf03079bf94f5ed3f6491de2c67bff16544df157b0d7b2", "66ede15b5f1f7076": "b4535273d685a7a5cd368e6b9aebbb7066012d6636b52c0516511e51abf215eb", "2a8b1d62494ad299": "f9838dfd69fd6b49575cbbe251dc9e7482b30a8b600402edc4e1bb39a7c33da1", "a074a28c0c8bb6fc": "3e9a05bd3ffd7a87825e345fa1656daace948f82e8bb98a4230dc06f76477419", "b20138f8b4021fa0": "676f5b36b547c74ce9e95b5d220ff755b264bb7c8b27e597acb996dfc3c2a282", "c76e3273a9ccd082": "2d7bcfc8b268c51dcd7a290ccb2826ea3d13061c321820d74a5f2c680c860fd0", "e2d3a7e40dd789e5": "cfed7c568f2307f4b3b1449fa61cddc2e2563cd601f24fe8234a136a9d68520e", "ac92d2e14ffd38d3": "15d6836e69b4083d75c74ac946c9dff91eaa6fcf2ad08dab2016560955fbdff9", "a629131c91f09633": "c058de25cd2693441a60090e8280b288c49509e4767723bb92d54b06d6bf3544"};
 const h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
 const x=a=>[...a].map(v=>v.toString(16).padStart(2,"0")).join("");
 const $=i=>document.getElementById(i);
 $("b").onclick=async()=>{
+if(Date.now()>=Date.parse("2026-12-31T00:00:00+03:00")){$("hi").textContent="انتهى السحب وتقفل الرابط";$("name").textContent="";return}
 const c=$("c").value.trim().toUpperCase(),v=D[x(await h("id"+S+c)).slice(0,16)];
 if(!v){$("hi").textContent="الرمز غير صحيح، تأكد منه وجرب مرة ثانية";$("name").textContent="";return}
 const k=await h("key"+S+c),p=new TextDecoder().decode(k.map((b,i)=>b^parseInt(v.substr(i*2,2),16))).trim().split("|");
 $("hi").textContent="يا "+p[0]+"، هديتك تروح لـ";$("name").textContent=p[1]};
 $("c").onkeydown=e=>{if(e.key=="Enter")$("b").click()};
-const auto=()=>{const k=location.hash.slice(1);if(k){$("c").value=k;$("b").click()}};
-auto();addEventListener("hashchange",auto);
 </script></body></html>
