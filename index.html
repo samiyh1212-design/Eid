@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سحب هدايا العيد</title>
+<meta name="claude:search" content="صفحة سحب أسماء لهدايا العيد. يدخل كل شخص رمزه السري ويضغط الزر فيظهر له اسم من سيهديه.">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#123d3a;--card:#fdf8ee;--ink:#17302e;--fg:#fdf8ee;--gold:#e5b454;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c2523;--card:#173835;--ink:#fdf8ee;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c2523;--card:#173835;--ink:#fdf8ee;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Reem Kufi',system-ui,sans-serif;text-align:center}
+main{max-width:22rem;margin:auto;padding:3rem 1.25rem}
+h1{color:var(--gold);font-size:2.2rem;margin:0 0 .5rem}
+.env{background:var(--card);color:var(--ink);border-radius:8px 8px 50% 50% / 8px 8px 14% 14%;padding:1.5rem 1.25rem 3rem;margin-top:2rem}
+input,button{font:inherit;font-size:1.2rem;width:100%;box-sizing:border-box;padding:.7rem;border-radius:8px;border:2px solid var(--gold);text-align:center}
+input{background:transparent;color:var(--ink);direction:ltr;margin:.5rem 0 1rem}
+button{background:var(--gold);color:#17302e;font-weight:700;cursor:pointer}
+#name{font-size:2.8rem;font-weight:700;min-height:1.6em;margin-top:1rem}
+</style></head><body><main>
+<h1>سحب هدايا العيد</h1><p>اكتب رمزك السري عشان تعرف مين بتهدي</p>
+<div class="env"><label for="c">رمزك</label><input id="c" maxlength="6" autocomplete="off" autocapitalize="characters">
+<button id="b">اسحب</button><div id="hi" aria-live="polite"></div><div id="name" aria-live="polite"></div></div></main>
+<script>
+const S="2fa4f8df06ef35f6",D={"6fdfbc924ad6946e": "e0e1be1a23c5a6bf37e944d190cc1a749710f6311d1e41a4f062ebf2d0fe523c", "a517ba32216721ef": "5d6ae5045ef198b432f6063f6c8dba1a2d16a03365ed4f00dd6dea08c0b25fea", "af69098e0b7c2cf7": "559d7b3982cbd8701cc3f2f0e983dfa1f3cc40ac903c20b0c0b09e05abb65586", "31417bcafc3370a8": "a150730d0676e35504afaa6dfdae2619bfbfa9b3b1fa3c53a3ba98994420d090", "adb6ed5c9c2400a5": "1499c8c665394bc25a693ee76b3457f99111ab82c300faf7cd5845090c90ee37", "256270c51bb2fa3f": "eba17be95714db3bf62d32ad4dec277e18cb4c6ded86e115d951492009e07f5b", "030d4b502773140f": "18c78cf9e0dab06d667565e977c64e880193c39c82e16cbc99422ce9c74832a9", "4c9d7ebb1b4535a0": "a8711f2c003f662cab9c84fad4c4cc0b2d9d1e33072a769508511f1aa038ff27", "f86258de4d265805": "064bd77b0cc6be221a0560aed33f967cc71a12acd75c676502a07c605c467148", "808c977c362c32c2": "5b0bb5a46cfa88018a05c316d79cc7d1d58a15b6588493a716768ed1902f5340", "75f27b6c611eed64": "de94ffce3c0d0d5348b57f28bdec77c4b27f993db239b31152c7c361cc5d90b8"};
+const h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
+const x=a=>[...a].map(v=>v.toString(16).padStart(2,"0")).join("");
+const $=i=>document.getElementById(i);
+$("b").onclick=async()=>{
+const c=$("c").value.trim().toUpperCase(),v=D[x(await h("id"+S+c)).slice(0,16)];
+if(!v){$("hi").textContent="الرمز غير صحيح، تأكد منه وجرب مرة ثانية";$("name").textContent="";return}
+const k=await h("key"+S+c),p=new TextDecoder().decode(k.map((b,i)=>b^parseInt(v.substr(i*2,2),16))).trim().split("|");
+$("hi").textContent="يا "+p[0]+"، هديتك تروح لـ";$("name").textContent=p[1]};
+$("c").onkeydown=e=>{if(e.key=="Enter")$("b").click()};
+const auto=()=>{const k=location.hash.slice(1);if(k){$("c").value=k;$("b").click()}};
+auto();addEventListener("hashchange",auto);
+</script></body></html>
